@@ -1640,3 +1640,10 @@ details.tips-fold[open] > summary.tips-summary::after { content: " \2212"; }
     background: none;
   }
 }
+
+.pbv-whatsapp-fisso[hidden], .stay-length:empty, .form-message:empty { display: none; }
+.stay-length { margin: 0; color: var(--ink); font-weight: 700; }
+.booking-form button { cursor: pointer; white-space: normal; }
+.booking-form input, .booking-form textarea { min-width: 0; font-size: 16px; }
+.booking-form, .booking-form label { min-width: 0; }
+.hero-content .lead-alt { font-weight: 600; }
