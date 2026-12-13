@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');const fs=require('node:fs');const pat
   page.on('request',request=>{if(!request.url().startsWith(root))external.push(request.url())});
   await page.goto(root);await page.evaluate(()=>document.fonts.ready);
   for(const lang of ['it','en','de']){
-   await page.click(`[data-lang="${lang}"]`);
+   await page.click(`[data-lang="${lang}"]`);await page.waitForFunction(l=>document.documentElement.lang===l,lang);
    assert.equal(await page.getAttribute('html','lang'),lang);
    assert.equal(await page.locator('#spiagge .destination-card').count(),5);
    assert.equal(await page.locator('#cagliari .destination-card').count(),4);
@@ -36,7 +36,7 @@ const assert=require('node:assert/strict');const fs=require('node:fs');const pat
  const context=await browser.newContext();await context.route(/^https:\/\/[^/]*umami\.(is|dev)\//,route=>route.fulfill({status:200,contentType:'application/javascript',body:''}));const page=await context.newPage();await page.goto(root);
  let requests=[];await page.route('https://wa.me/**',async route=>{requests.push(route.request().url());await route.fulfill({body:'WhatsApp intercepted by test'});});
  for(const lang of ['it','en','de']){
-  await page.goto(root);await page.click(`[data-lang="${lang}"]`);
+  await page.goto(root);await page.click(`[data-lang="${lang}"]`);await page.waitForFunction(l=>document.documentElement.lang===l,lang);
   await page.fill('[name="fullName"]','QA Test');await page.fill('[name="arrival"]','2099-08-01');await page.fill('[name="departure"]','2099-08-02');
   for(const guests of ['3','0','1.5']){await page.fill('[name="guests"]',guests);await page.click('[type="submit"]');assert.equal(requests.length,0);}
   await page.fill('[name="guests"]','2');await page.fill('[name="departure"]','2099-08-01');await page.click('[type="submit"]');assert.equal(requests.length,0);
@@ -44,7 +44,7 @@ const assert=require('node:assert/strict');const fs=require('node:fs');const pat
   results.push(`${lang}: invalid inputs blocked; one WhatsApp navigation intercepted, never sent`);
  }
  for(const file of ['guida.html','consigli.html','privacy.html','ospiti%20(1).html','blocco-recensioni.html']){
-  await page.goto(`${root}/${file}`);for(const lang of ['it','en','de']){await page.click(`[data-lang="${lang}"]`);assert.equal(await page.locator('html').getAttribute('lang'),lang);assert.equal(await page.locator('main').evaluate(el=>el.textContent.includes('undefined')),false);}
+  await page.goto(`${root}/${file}`);for(const lang of ['it','en','de']){await page.click(`[data-lang="${lang}"]`);await page.waitForFunction(l=>document.documentElement.lang===l,lang);assert.equal(await page.locator('html').getAttribute('lang'),lang);assert.equal(await page.locator('main').evaluate(el=>el.textContent.includes('undefined')),false);}
  }
  const nojs=await browser.newContext({javaScriptEnabled:false});const fallback=await nojs.newPage();await fallback.goto(root);assert.equal(await fallback.locator('#foto img').count(),8);assert.ok(await fallback.locator('#concierge').textContent());results.push('No JavaScript: house photos and main content present in source');
  await browser.close();fs.writeFileSync(path.join(evidence,'results.json'),JSON.stringify(results,null,2));console.log(results.join('\n'));

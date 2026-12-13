@@ -64,3 +64,13 @@
 .hospital-page .warm-section {background:var(--cream)}
 .hospital-page .split h2:not(:first-child) {margin-top:35px}
 .hospital-page .hospital-intro+.section {scroll-margin-top:12px}
+
+.hospital-page .contact a.button.primary {
+  background: #fffefa;
+  color: #123f43;
+  border-color: #fffefa;
+}
+.hospital-page .contact a.button.primary:is(:hover, :focus-visible) {
+  background: #ffe0aa;
+  color: #123f43;
+}
