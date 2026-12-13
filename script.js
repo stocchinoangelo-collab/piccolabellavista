@@ -147,6 +147,47 @@
     const date = new Date(`${value}T12:00:00`);
     return !Number.isNaN(date.getTime()) && calendarDate(date) === value;
   }
+  // Direct nightly prices per studio, January to December. Checkout is exclusive.
+  const rates2027 = [65, 65, 65, 75, 75, 90, 100, 110, 90, 75, 65, 65];
+  const labels = {
+    it: {
+      total: 'Totale alloggio', pending: 'Prezzo su richiesta',
+      note: 'Pulizie incluse. Imposta di soggiorno esclusa. La disponibilità è da confermare.',
+      outside: 'Il calcolo copre solo le notti del 2027. Scrivici per il prezzo dell’intero soggiorno.',
+      request: 'Potete confermare disponibilità e prezzo complessivo, indicando anche l’eventuale imposta di soggiorno?'
+    },
+    en: {
+      total: 'Accommodation', pending: 'Price on request',
+      note: 'Cleaning included. Tourist tax excluded. Availability is subject to confirmation.',
+      outside: 'Only nights in 2027 are priced here. Contact us for the full cost of your stay.',
+      request: 'Could you confirm availability and the total price, including any tourist tax?'
+    },
+    de: {
+      total: 'Unterkunft gesamt', pending: 'Preis auf Anfrage',
+      note: 'Reinigung inklusive. Kurtaxe nicht enthalten. Die Verfügbarkeit muss noch bestätigt werden.',
+      outside: 'Die Berechnung gilt nur für Nächte im Jahr 2027. Frag uns nach dem Gesamtpreis für deinen Aufenthalt.',
+      request: 'Könnt ihr mir die Verfügbarkeit und den Gesamtpreis einschließlich eventueller Kurtaxe bestätigen?'
+    }
+  };
+  function calculateStay(arrival, departure) {
+    if (arrival < '2027-01-01' || departure > '2028-01-01') return null;
+    const rows = [];
+    let total = 0;
+    for (let day = Date.parse(arrival); day < Date.parse(departure); day += 86400000) {
+      const month = new Date(day).getUTCMonth();
+      const rate = rates2027[month];
+      if (!rows.length || rows[rows.length - 1].month !== month) {
+        rows.push({month, rate, count: 0});
+      }
+      rows[rows.length - 1].count++;
+      total += rate;
+    }
+    return {rows, total};
+  }
+  const money = new Intl.NumberFormat(language === 'en' ? 'en-IE' : language, {
+    style: 'currency', currency: 'EUR', minimumFractionDigits: 0
+  });
+  const quote = form.querySelector('.quote');
   function updateLimits() {
     form.elements.arrival.min = calendarDate(new Date());
     const arrival = form.elements.arrival.value;
@@ -155,10 +196,42 @@
     form.elements.departure.min = calendarDate(next);
     const departure = form.elements.departure.value;
     const nights = (Date.parse(departure) - Date.parse(arrival)) / 86400000;
+    const valid = validDate(arrival) && validDate(departure) && nights > 0
+      && arrival >= form.elements.arrival.min && form.elements.guests.validity.valid;
     const summary = form.querySelector('.stay-length');
-    if (summary) summary.textContent = nights > 0 && arrival >= form.elements.arrival.min
-      ? nights + ' ' + copy[language].nights[nights === 1 ? 0 : 1] : '';
+    if (!summary) return;
+    const duration = nights + ' ' + copy[language].nights[nights === 1 ? 0 : 1];
+    summary.textContent = valid ? duration : '';
+    if (!quote) return;
+    quote.hidden = !valid;
+    const total = quote.querySelector('.quote-total');
+    const note = quote.querySelector('.quote-note');
+    const breakdown = quote.querySelector('.quote-lines');
+    breakdown.replaceChildren();
+    total.textContent = note.textContent = '';
+    if (!valid) return;
+    const dayLabel = new Intl.DateTimeFormat(language, {day:'numeric', month:'short', timeZone:'UTC'});
+    summary.textContent = duration + ' · ' + dayLabel.format(Date.parse(arrival)) + ' – ' + dayLabel.format(Date.parse(departure));
+    const result = calculateStay(arrival, departure);
+    const words = labels[language];
+    if (!result) {
+      total.textContent = words.pending;
+      note.textContent = words.outside;
+      return;
+    }
+    const monthName = new Intl.DateTimeFormat(language, {month:'long', timeZone:'UTC'});
+    for (const {month, rate, count} of result.rows) {
+      const line = document.createElement('div');
+      const monthLabel = monthName.format(Date.UTC(2027, month, 1));
+      const amount = document.createElement('span');
+      amount.textContent = money.format(count * rate);
+      line.append(monthLabel + ' · ' + count + ' × ' + money.format(rate) + ' ', amount);
+      breakdown.append(line);
+    }
+    total.textContent = words.total + ' ' + money.format(result.total);
+    note.textContent = words.note;
   }
+  form.addEventListener('change', updateLimits);
   form.addEventListener('input', () => {
     message.textContent = '';
     updateLimits();
@@ -184,6 +257,11 @@
       return;
     }
     const lines = [text.title, `${text.name}: ${values.fullName.trim()}`, `${text.arrival}: ${values.arrival}`, `${text.departure}: ${values.departure}`, `${text.guests}: ${guests}`];
+    if (quote && !quote.hidden) {
+      lines.push(quote.querySelector('.stay-length').textContent + ' · ' + quote.querySelector('.quote-total').textContent);
+      lines.push(quote.querySelector('.quote-note').textContent);
+      lines.push(labels[language].request);
+    }
     if (values.notes.trim()) lines.push(`${text.notes}: ${values.notes.trim()}`);
     const email = event.submitter?.value === 'email';
     message.textContent = email ? text.emailReady : text.ready;
