@@ -71,7 +71,7 @@
   "petsAllowed": false,
   "checkinTime": "15:00",
   "checkoutTime": "11:00",
-  "priceRange": "Ab 60 € pro Nacht",
+  "priceRange": "2027 · Ab 65 € pro Nacht",
   "telephone": "+393931104422",
   "email": "piccolabellavista1@gmail.com",
   "image": [
@@ -117,7 +117,7 @@
 <a href="#foto" class="view-photos"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5M16 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Alle 8 Fotos</a>
 </section>
 <aside aria-label="Kurzinfo" class="quick-card" data-i18n-aria-label="aria127">
-<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v15H3zM7 3v6M17 3v6M3 11h18M8 16l2 2 5-5"/></svg><span data-i18n="quickPrice">Ab 60 € pro Nacht bei Direktbuchung</span></div>
+<div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v15H3zM7 3v6M17 3v6M3 11h18M8 16l2 2 5-5"/></svg><span data-i18n="quickPrice">2027 · Ab 65 € pro Nacht</span></div>
 <div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16q3-2 6 0t6 0t8 0M2 20q3-2 6 0t6 0t8 0M5 11h14a7 7 0 0 0-14 0M12 11V8"/></svg><span data-i18n="quickBeach">Poetto: ca. 15–20 Autominuten</span></div>
 <div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7l5-3v17M9 10h6v11M15 21V3l5 4v14M2 21h20"/></svg><span data-i18n="quickCenter">Stadtzentrum: ca. 15–20 Autominuten</span></div>
 </aside>
@@ -286,16 +286,12 @@
 <div class="booking-copy">
 <p class="eyebrow" data-i18n="bookingKicker">Verfügbarkeit</p>
 <h2 data-i18n="bookingTitle">Verfügbarkeit anfragen</h2>
-<p class="booking-direct" data-i18n="bookingDirect">Direkt bei uns buchen: ab 60 € pro Nacht, ohne Portalprovision.</p>
+<p class="booking-direct" data-i18n="bookingDirect">Direktbuchung 2027 für 65 € bis 110 € pro Nacht ohne Portalgebühren.</p>
 <p data-i18n="bookingText">Wähle deine Reisedaten und bereite deine Anfrage an Angelo und Viviana vor. Wir teilen dir Verfügbarkeit und Gesamtpreis mit.</p>
 <ol><li data-i18n="step0">Du sendest deine Anfrage.</li><li data-i18n="step1">Wir prüfen die Reisedaten und senden dir ein Angebot.</li><li data-i18n="step2">Du bestätigst gemäß den Bedingungen und der im Angebot angegebenen Anzahlung.</li><li data-i18n="step3">Vor der Anreise erhältst du die Informationen und den Zugang zum Concierge.</li></ol></div>
 <form class="booking-form" id="bookingForm">
-<h3 data-i18n="formTitle">Deine Anfrage</h3>
-<div class="form-grid">
-<label>
-<span data-i18n="fieldName">Name</span>
-<input autocomplete="name" maxlength="100" name="fullName" required="" type="text"/>
-</label>
+<h3>Preis für deinen Aufenthalt schätzen</h3>
+<div class="form-grid quote-grid">
 <label>
 <span data-i18n="fieldArrival">Anreise</span>
 <input name="arrival" required="" type="date"/>
@@ -309,11 +305,21 @@
 <input max="2" min="1" name="guests" required="" step="1" type="number" value="2"/>
 </label>
 </div>
+<div class="quote" aria-live="polite" aria-atomic="true" hidden>
+<p class="stay-length"></p>
+<div class="quote-lines"></div>
+<strong class="quote-total"></strong>
+<p class="quote-note"></p>
+</div>
+<h3 class="request-heading" data-i18n="formTitle">Deine Anfrage</h3>
+<label>
+<span data-i18n="fieldName">Name</span>
+<input autocomplete="name" maxlength="100" name="fullName" required="" type="text"/>
+</label>
 <label>
 <span data-i18n="fieldNotes">Anmerkungen (optional)</span>
 <textarea data-i18n-placeholder="fieldNotesPlaceholder" maxlength="1500" name="notes" placeholder="Fragen oder Hinweise zu deinem Aufenthalt. Bitte keine sensiblen Daten eingeben." rows="4"></textarea>
 </label>
-<p class="stay-length" aria-live="polite"></p>
 <p class="privacy-note" data-i18n="privacyShort">Die Schaltfläche fügt deine Angaben in einen WhatsApp-Link oder E-Mail-Entwurf ein. Tippe in der App auf Senden, damit wir deine Anfrage erhalten.</p><a data-i18n="privacyLink" href="privacy.html">Informationen zur Datenverarbeitung</a><p aria-live="polite" class="form-message" id="bookingMessage"></p>
 <button class="button primary form-submit" data-i18n="formSubmit" disabled="" type="submit">WhatsApp-Anfrage vorbereiten</button>
 <button class="button secondary" type="submit" value="email" disabled>E-Mail vorbereiten</button>

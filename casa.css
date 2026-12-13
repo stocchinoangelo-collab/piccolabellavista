@@ -199,3 +199,19 @@ footer a {display:inline-block;padding:8px}
   #recensioni {flex-direction:column;align-items:flex-start}
   #servizi article {padding-bottom:8px}
 }
+
+.quote-grid label:last-child {grid-column:1/-1}
+.quote-grid input[type=number] {max-width:9rem}
+.quote {background:#e8f2ee;padding:18px;border-radius:10px;border-left:4px solid var(--sea)}
+.quote .stay-length {color:var(--sea);font-size:15px}
+.quote-total {display:block;font:500 30px/1.2 var(--serif);margin:7px 0}
+.quote-note {font-size:14px;line-height:1.55}
+.request-heading {border-top:1px solid var(--line);padding-top:20px;margin-top:6px}
+@media(min-width:360px) and (max-width:510px) {
+  .quote-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .quote-grid input[type=date] {padding-inline:3px;font-size:14px}
+}
+
+.quote-lines>div {display:flex;justify-content:space-between;gap:6px;font-size:14px;padding-block:5px;border-bottom:1px solid #123f4326}
+.quote-lines span {white-space:nowrap;font-weight:600}
+.quote-total {font-size:clamp(22px,2vw,28px)}
