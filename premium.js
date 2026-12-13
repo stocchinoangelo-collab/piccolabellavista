@@ -41,6 +41,18 @@ if(next){
 (() => {
   'use strict';
   const form = document.querySelector('#bookingForm');
+  document.querySelector('.concierge-access a').href='https://piccolabellavista-guida-ospiti.pages.dev/';
+  const guestInput=form.elements.guests;
+  const adjusters=form.querySelectorAll('[data-count]');
+  function refreshCount(){
+    adjusters.forEach(btn=>btn.disabled=guestInput.value=== (btn.dataset.count==='1'?'2':'1'));
+  }
+  adjusters.forEach(btn=>btn.onclick=()=>{
+    guestInput.value=Math.min(2,Math.max(1,Number(guestInput.value)+Number(btn.dataset.count)));
+    guestInput.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  guestInput.addEventListener('input',refreshCount);
+  refreshCount();
   const message = document.querySelector('#bookingMessage');
   const language=lang;
   const copy = {
@@ -267,11 +279,12 @@ if(next){
   if (!dialog?.showModal) return;
   dialog.querySelector('.estimate').onclick = () => dialog.close();
   const links = [...document.querySelectorAll('.photo-card a')];
-  const photo = dialog.querySelector('img');
+  const photo = document.createElement('img');
   let current = 0;
   function show(index) {
     current = (index + links.length) % links.length;
     const link = links[current];
+    if(!photo.isConnected)dialog.querySelector('.close').after(photo);
     photo.alt = link.querySelector('img').alt;
     photo.src = link.href;
     dialog.querySelector('span').textContent =

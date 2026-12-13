@@ -359,7 +359,7 @@ h2{font-weight:400;line-height:1.1;letter-spacing:-.044em}
 #foto dialog img{height:min(68svh,calc(92svh - 155px))}
 #foto .photo-card a{overflow:hidden}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){#foto .photo-card img{transition:transform .45s}#foto .photo-card a:hover img{transform:scale(1.045)}}
-.booking-form select{font:inherit;color:var(--sea);border:1px solid #879e9c;background:white;padding:10px 14px;min-height:48px;width:100%;border-radius:8px}
+
 .date-warning{color:#953819;font-weight:600;font-size:15px}
 .date-warning:empty{display:none}
 @media(max-width:600px){#foto .photo-book{padding:18px}#foto .photo-book .estimate{width:100%}#foto dialog img{height:min(56svh,calc(93svh - 164px))}.photo-book strong{font-size:22px}}
@@ -368,3 +368,10 @@ h2{font-weight:400;line-height:1.1;letter-spacing:-.044em}
 a.lang-button{display:inline-grid;place-items:center;text-decoration:none}
 @media (max-width:740px){.hero{background-image:url("assets/foto/booking/vista-balcone-tramonto-800.webp")}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.guest-picker{grid-column:1/-1}
+.guest-picker div{display:flex;align-items:center;margin-top:6px;gap:8px}
+.guest-picker button{width:46px;height:46px;border-radius:50%;background:#e8f2ee;color:var(--sea);font-size:21px}
+.guest-picker button:disabled{opacity:.5;cursor:default}
+.guest-picker #guestCount{width:60px;text-align:center;appearance:textfield}
+#guestCount::-webkit-inner-spin-button,#guestCount::-webkit-outer-spin-button{appearance:none}
