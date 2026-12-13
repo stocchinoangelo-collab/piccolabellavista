@@ -133,7 +133,7 @@ summary::-webkit-details-marker {display:none}
 footer {padding:35px var(--pad) 90px;border-top:1px solid #ffffff42;font-size:14px}
 footer p {margin-top:8px}
 footer a {display:inline-block;padding:8px}
-@media(max-width:1050px) {
+@media(max-width:1180px) {
   :root {--pad:5vw;scroll-padding-top:72px}
   .site-header {min-height:68px}
   .toggle {display:grid;place-items:center;order:2;width:40px;height:44px}
@@ -182,3 +182,20 @@ footer a {display:inline-block;padding:8px}
 }
 @media(max-width:510px) {.form-grid {grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce) {* {transition:none!important}}
+
+/* Hosts and public guide preview */
+.host-intro {max-width:68ch;font-size:18px}
+#servizi .button {margin-top:12px}
+#concierge {display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.outing {padding:clamp(22px,3vw,48px);background:#ffffff0c;border:1px solid #ffffff47;border-radius:12px}
+.outing h3 {font-size:clamp(28px,2.4vw,36px)}
+.outing a {display:inline-block;margin-top:18px;font-weight:600}
+#recensioni {display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:44px}
+#recensioni h2 {font-size:30px;margin-bottom:12px;max-width:none}
+#recensioni p {max-width:64ch}
+#recensioni .button {flex-shrink:0}
+@media (max-width:820px) {
+  #concierge {grid-template-columns:1fr;gap:28px}
+  #recensioni {flex-direction:column;align-items:flex-start}
+  #servizi article {padding-bottom:8px}
+}
