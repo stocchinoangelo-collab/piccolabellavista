@@ -1,0 +1,16 @@
+.language-switcher a {padding:10px;font-size:13px;font-weight:600;text-decoration:none}
+.language-switcher [aria-current] {text-decoration:underline;color:var(--rust)}
+.trip {display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;background:var(--cream)}
+.trip img {width:100%;height:auto;border-radius:12px}
+h1 {font-size:clamp(38px,5vw,74px);margin-bottom:20px}
+.access {padding:18px 22px;background:var(--cream);border-left:3px solid var(--rust)}
+.commute {border-top:1px solid var(--line)}
+.commute p,.contact p {max-width:65ch}
+.commute .button {margin-top:24px}
+.contact p {margin-inline:auto}
+@media(max-width:850px) {
+  .trip,.features {grid-template-columns:1fr;gap:20px}
+  .language-switcher a {padding:12px 7px}
+  article {padding-bottom:0}
+  .access {margin-top:24px}
+}
