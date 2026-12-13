@@ -52,3 +52,15 @@
 @media (max-width: 1100px) {
   .hospital-page .hospital-photos .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
+
+.hospital-page {--terracotta-dark:var(--rust);--warm-white:var(--cream)}
+.hospital-page h1 {margin-bottom:20px}
+.hospital-page .hospital-access {padding:20px;margin-top:24px;background:var(--cream)}
+.hospital-page .lang-button {display:grid;place-items:center}
+.hospital-page .lang-button.active {background:none}
+.hospital-page .features {grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.hospital-page .hospital-map-link,.hospital-page .contact a {margin-top:20px}
+.hospital-page .contact a {background:var(--paper);color:var(--sea)}
+.hospital-page .warm-section {background:var(--cream)}
+.hospital-page .split h2:not(:first-child) {margin-top:35px}
+.hospital-page .hospital-intro+.section {scroll-margin-top:12px}
