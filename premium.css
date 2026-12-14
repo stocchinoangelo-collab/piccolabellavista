@@ -375,3 +375,14 @@ a.lang-button{display:inline-grid;place-items:center;text-decoration:none}
 .guest-picker button:disabled{opacity:.5;cursor:default}
 .guest-picker #guestCount{width:60px;text-align:center;appearance:textfield}
 #guestCount::-webkit-inner-spin-button,#guestCount::-webkit-outer-spin-button{appearance:none}
+
+/* Concierge preview */
+#concierge .device{align-self:start}
+.phone-body details{border-top:1px solid var(--line)}
+.phone-body summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:54px;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.phone-body summary svg{width:21px;height:21px;flex:none}
+.phone-body summary::after{content:"+";margin-left:auto;font:20px/1 sans-serif;color:var(--rust)}
+.phone-body details[open] summary::after{content:"−"}
+.phone-body summary:hover,.phone-body details[open] summary{color:var(--rust)}
+.phone-body details p{margin:0 0 15px;color:var(--ink);font-size:14px;line-height:1.5}
+@media(max-width:760px){.phone-body{padding:18px 13px}.phone-sky{height:150px}}
